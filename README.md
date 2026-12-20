@@ -11,7 +11,7 @@ Ajoute un panneau **Type de Bête** directement sous la section *Skills* dans l'
 - **Bête séductrice** : `+2` en *Persuasion*.
 - **Bête dominante** : active le drapeau de la *Souillure du prédateur* (`system.predatorsTaintActive = true`), sans modificateur de compétence.
 
-Les bonus s'intègrent directement dans le calcul des compétences (`raw`, `final`, `isModified`) et sont donc pris en compte par l'affichage vert et les jets de dés du système `mta`. Une option du monde permet de restreindre le panneau aux personnages de type Vampire uniquement.
+Les bonus s'intègrent directement dans le calcul des compétences (`raw`, `final`, `isModified`) et sont donc pris en compte par l'affichage vert et les jets de dés du système `mta`. Le module (panneau **Type de Bête**, modificateurs et bouton **Soins vampiriques**) s'applique exclusivement aux personnages **Vampire** (`characterType === "vampire"` et `characterVariant === "vampire"`), et est masqué sur les goules et tous les autres splats.
 
 ### Soins vampiriques (Vampires uniquement)
 Ajoute un bouton de soin à côté de la calculatrice de la barre de vie sur les fiches de Vampire :

@@ -2,10 +2,6 @@
   "MTA_BEAST": {
     "Title": "Type de Bête",
     "Settings": {
-      "VampireOnly": {
-        "Name": "Afficher uniquement pour les vampires",
-        "Hint": "Si activé, le panneau Type de Bête et ses modificateurs ne s'appliquent qu'aux personnages de type Vampire."
-      },
       "HealCostBashing": {
         "Name": "Coût en sang : Blessure contondante",
         "Hint": "Nombre de points de sang (Vitae) nécessaires pour soigner une blessure contondante."

@@ -52,15 +52,17 @@ function getActorBeastType(actor) {
   return Object.hasOwn(BEAST_TYPES, raw) ? raw : "normal";
 }
 
-function shouldApplyToActor(actor) {
-  if (!actor || actor.type !== "character") return false;
-  const vampireOnly = game.settings.get(MODULE_ID, "vampireOnly");
-  if (vampireOnly && actor.system?.characterType !== "vampire") return false;
-  return true;
+function isVampireCharacter(actor) {
+  return Boolean(
+    actor &&
+      actor.type === "character" &&
+      actor.system?.characterType === "vampire" &&
+      actor.system?.characterVariant === "vampire"
+  );
 }
 
-function isVampireCharacter(actor) {
-  return Boolean(actor && actor.type === "character" && actor.system?.characterType === "vampire");
+function shouldApplyToActor(actor) {
+  return isVampireCharacter(actor);
 }
 
 function getHealCost(settingKey, fallback) {
@@ -332,25 +334,6 @@ async function openVampireHealDialog(actor) {
 
 Hooks.once("init", () => {
   if (game.system.id !== "mta") return;
-
-  game.settings.register(MODULE_ID, "vampireOnly", {
-    name: "MTA_BEAST.Settings.VampireOnly.Name",
-    hint: "MTA_BEAST.Settings.VampireOnly.Hint",
-    scope: "world",
-    config: true,
-    type: Boolean,
-    default: false,
-    onChange: () => {
-      for (const actor of game.actors?.contents ?? []) {
-        if (actor.type === "character") actor.prepareData();
-      }
-      for (const app of Object.values(ui.windows ?? {})) {
-        if (app.actor?.type === "character" && app.constructor?.name === "MtAActorSheet") {
-          app.render(false);
-        }
-      }
-    }
-  });
 
   for (const { settingKey, fallbackCost } of HEAL_CONFIG) {
     const suffix = settingKey.replace("healCost", "");

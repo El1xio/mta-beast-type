@@ -2,10 +2,6 @@
   "MTA_BEAST": {
     "Title": "Beast Type",
     "Settings": {
-      "VampireOnly": {
-        "Name": "Show for vampires only",
-        "Hint": "When enabled, the Beast Type panel and its modifiers only apply to Vampire characters."
-      },
       "HealCostBashing": {
         "Name": "Blood cost: Bashing wound",
         "Hint": "Number of blood points (Vitae) required to heal one bashing wound."
