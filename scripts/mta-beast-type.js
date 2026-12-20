@@ -69,6 +69,19 @@ function getHealCost(settingKey, fallback) {
   return Math.max(0, Math.floor(raw));
 }
 
+function getBashingPerSpend() {
+  return Math.max(1, getHealCost("healBashingPerSpend", 2));
+}
+
+function computeHealCost({ bashing = 0, lethal = 0, aggravated = 0 }) {
+  const costBashing = getHealCost("healCostBashing", 1);
+  const bashingPerSpend = getBashingPerSpend();
+  const costLethal = getHealCost("healCostLethal", 1);
+  const costAggravated = getHealCost("healCostAggravated", 5);
+  const bashingCost = bashing > 0 ? Math.ceil(bashing / bashingPerSpend) * costBashing : 0;
+  return bashingCost + lethal * costLethal + aggravated * costAggravated;
+}
+
 function getActorWounds(actor) {
   const health = actor.system?.health ?? {};
   const max = Math.max(0, Number(health.max) || 0);
@@ -97,10 +110,7 @@ async function applyVampireHealing(actor, requested, totalCost) {
   if (hB + hL + hA <= 0) return;
 
   const currentVitae = Math.max(0, Number(actor.system?.vitae?.value) || 0);
-  const finalCost =
-    hB * getHealCost("healCostBashing", 1) +
-    hL * getHealCost("healCostLethal", 1) +
-    hA * getHealCost("healCostAggravated", 5);
+  const finalCost = computeHealCost({ bashing: hB, lethal: hL, aggravated: hA });
 
   if (finalCost > currentVitae) {
     ui.notifications?.warn(game.i18n.localize("MTA_BEAST.Heal.InsufficientVitae"));
@@ -159,10 +169,15 @@ async function openVampireHealDialog(actor) {
     lethal: getHealCost("healCostLethal", 1),
     aggravated: getHealCost("healCostAggravated", 5)
   };
+  const bashingPerSpend = getBashingPerSpend();
 
   const rowsHtml = HEAL_CONFIG.map(({ key, labelKey }) => {
     const count = wounds[key];
     const cost = costs[key];
+    const costLabel =
+      key === "bashing" && bashingPerSpend > 1
+        ? game.i18n.format("MTA_BEAST.Heal.CostPerMultipleWounds", { cost, per: bashingPerSpend })
+        : game.i18n.format("MTA_BEAST.Heal.CostPerWound", { cost });
     const disabledAttr = count <= 0 ? "disabled" : "";
     return `
       <div class="mta-heal-row ${count <= 0 ? "is-empty" : ""}" data-wound-type="${key}">
@@ -172,7 +187,7 @@ async function openVampireHealDialog(actor) {
             <span class="mta-heal-name">${escapeHtml(game.i18n.localize(labelKey))}</span>
             <span class="mta-heal-meta">
               ${escapeHtml(game.i18n.format("MTA_BEAST.Heal.WoundCount", { count }))}
-              · ${escapeHtml(game.i18n.format("MTA_BEAST.Heal.CostPerWound", { cost }))}
+              · ${escapeHtml(costLabel)}
             </span>
           </div>
         </div>
@@ -250,10 +265,7 @@ async function openVampireHealDialog(actor) {
       const updateSummary = () => {
         const values = readValues(root);
         const totalHealed = values.bashing + values.lethal + values.aggravated;
-        const totalCost =
-          values.bashing * costs.bashing +
-          values.lethal * costs.lethal +
-          values.aggravated * costs.aggravated;
+        const totalCost = computeHealCost(values);
         const remaining = currentVitae - totalCost;
         const insufficient = totalCost > currentVitae;
 
@@ -305,10 +317,7 @@ async function openVampireHealDialog(actor) {
         callback: async (_event, _button, dialog) => {
           const root = dialog?.element;
           const values = readValues(root);
-          const totalCost =
-            values.bashing * costs.bashing +
-            values.lethal * costs.lethal +
-            values.aggravated * costs.aggravated;
+          const totalCost = computeHealCost(values);
           await applyVampireHealing(actor, values, totalCost);
         }
       },
@@ -359,6 +368,20 @@ Hooks.once("init", () => {
       }
     });
   }
+
+  game.settings.register(MODULE_ID, "healBashingPerSpend", {
+    name: "MTA_BEAST.Settings.HealBashingPerSpend.Name",
+    hint: "MTA_BEAST.Settings.HealBashingPerSpend.Hint",
+    scope: "world",
+    config: true,
+    type: Number,
+    default: 2,
+    range: {
+      min: 1,
+      max: 20,
+      step: 1
+    }
+  });
 });
 
 Hooks.once("setup", () => {

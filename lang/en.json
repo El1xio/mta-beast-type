@@ -10,6 +10,10 @@
         "Name": "Blood cost: Bashing wound",
         "Hint": "Number of blood points (Vitae) required to heal one bashing wound."
       },
+      "HealBashingPerSpend": {
+        "Name": "Bashing wounds per spend",
+        "Hint": "Number of bashing wounds healed per blood spend (default: 2 for 1 blood point)."
+      },
       "HealCostLethal": {
         "Name": "Blood cost: Lethal wound",
         "Hint": "Number of blood points (Vitae) required to heal one lethal wound."
@@ -31,6 +35,7 @@
       },
       "WoundCount": "{count} wound(s)",
       "CostPerWound": "{cost} pt(s) / wound",
+      "CostPerMultipleWounds": "{cost} pt(s) / {per} wounds",
       "TotalCost": "Total cost",
       "RemainingVitae": "Remaining blood points",
       "BloodPointsUnit": "blood pt(s)",

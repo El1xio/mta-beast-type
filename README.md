@@ -18,7 +18,7 @@ Ajoute un bouton de soin à côté de la calculatrice de la barre de vie sur les
 - Ouvre une fenêtre de dialogue permettant de choisir le nombre de blessures **contondantes**, **létales** et **aggravées** à guérir.
 - Affiche le coût total en **points de sang (Vitae)** et la Vitae restante en temps réel.
 - Déduit automatiquement la Vitae, met à jour la santé et publie un résumé dans le chat.
-- Les coûts en sang par type de blessure sont configurables par le MJ dans les paramètres du module (par défaut : `1` contondante, `1` létale, `5` aggravée).
+- Les coûts en sang par type de blessure sont configurables par le MJ dans les paramètres du module (par défaut : `1 pt de sang pour 2 blessures contondantes`, `1` létale, `5` aggravée).
 
 ## Compatibilité
 - **Foundry VTT** : v14
