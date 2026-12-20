@@ -1,5 +1,5 @@
 .mta-sheet .mta-beast-panel {
-  background: var(--background-sheet-2);
+  background: linear-gradient(#0f171ad4, #0f171ad4), url("../../../systems/mta/ui/rock.jpg") repeat;
   border: var(--border-sheet-block);
   margin: 0.4rem 0.2rem 0 0;
   padding: 0 0.5rem 0.5rem;
@@ -160,7 +160,7 @@
 
 /* Vampiric Healing DialogV2 */
 .mta-beast-heal-dialog .window-content {
-  background: var(--background-sheet-2);
+  background: linear-gradient(#0f171ad4, #0f171ad4), url("../../../systems/mta/ui/rock.jpg") repeat;
   color: var(--color-text-sheetBody);
   border: var(--border-sheet-block);
 }
@@ -237,15 +237,15 @@
 }
 
 .mta-beast-heal-dialog .mta-heal-swatch.is-bashing {
-  background: var(--background-boxes-health-bashing);
+  background: linear-gradient(to bottom right, var(--line-center-gradient)), linear-gradient(#FFFF9E, #4e4e0c), url("../../../systems/mta/ui/rock.jpg") repeat;
 }
 
 .mta-beast-heal-dialog .mta-heal-swatch.is-lethal {
-  background: var(--background-boxes-health-lethal);
+  background: linear-gradient(to bottom right, var(--line-center-gradient)), linear-gradient(to bottom left, var(--line-center-gradient)), linear-gradient(#f1aa60ad, #65300aad), url("../../../systems/mta/ui/rock.jpg") repeat;
 }
 
 .mta-beast-heal-dialog .mta-heal-swatch.is-aggravated {
-  background: var(--background-boxes-health-aggravated);
+  background: linear-gradient(to bottom right, var(--line-center-gradient)), linear-gradient(to bottom left, var(--line-center-gradient)), linear-gradient(to bottom, var(--line-center-gradient)), linear-gradient(#f16068ad, #650a13ad), url("../../../systems/mta/ui/rock.jpg") repeat;
 }
 
 .mta-beast-heal-dialog .mta-heal-labels {
@@ -280,7 +280,7 @@
   margin: 0;
   line-height: 1;
   border-radius: 0;
-  background: var(--background-button);
+  background: linear-gradient(#6cb0d2a1, #2f4a568c), url("../../../systems/mta/ui/rock.jpg") repeat;
   border: var(--border-button);
   color: var(--color-text-main);
   font-weight: bold;
@@ -367,7 +367,7 @@
 }
 
 .mta-beast-heal-dialog .form-footer button {
-  background: var(--background-button);
+  background: linear-gradient(#6cb0d2a1, #2f4a568c), url("../../../systems/mta/ui/rock.jpg") repeat;
   border: var(--border-button);
   border-radius: 0;
   color: var(--color-text-main);
