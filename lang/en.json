@@ -1,0 +1,67 @@
+{
+  "MTA_BEAST": {
+    "Title": "Beast Type",
+    "Settings": {
+      "VampireOnly": {
+        "Name": "Show for vampires only",
+        "Hint": "When enabled, the Beast Type panel and its modifiers only apply to Vampire characters."
+      },
+      "HealCostBashing": {
+        "Name": "Blood cost: Bashing wound",
+        "Hint": "Number of blood points (Vitae) required to heal one bashing wound."
+      },
+      "HealCostLethal": {
+        "Name": "Blood cost: Lethal wound",
+        "Hint": "Number of blood points (Vitae) required to heal one lethal wound."
+      },
+      "HealCostAggravated": {
+        "Name": "Blood cost: Aggravated wound",
+        "Hint": "Number of blood points (Vitae) required to heal one aggravated wound."
+      }
+    },
+    "Heal": {
+      "ButtonTooltip": "Heal wounds (Vitae)",
+      "DialogTitle": "Vampiric Healing",
+      "CurrentVitae": "Blood Points (Vitae)",
+      "NoWounds": "No wounds to heal.",
+      "Wounds": {
+        "bashing": "Bashing",
+        "lethal": "Lethal",
+        "aggravated": "Aggravated"
+      },
+      "WoundCount": "{count} wound(s)",
+      "CostPerWound": "{cost} pt(s) / wound",
+      "TotalCost": "Total cost",
+      "RemainingVitae": "Remaining blood points",
+      "BloodPointsUnit": "blood pt(s)",
+      "InsufficientVitae": "Insufficient blood points.",
+      "Confirm": "Heal",
+      "Cancel": "Cancel",
+      "ChatSummary": "{actor} heals {details} for {cost} blood point(s) (Vitae: {before} → {after})."
+    },
+    "Status": {
+      "normal": "No modifier",
+      "monstrous": "+2 Intimidation",
+      "seductive": "+2 Persuasion",
+      "dominant": "Predator's Taint active"
+    },
+    "Types": {
+      "normal": {
+        "Name": "Normal Beast",
+        "Effect": "No change"
+      },
+      "monstrous": {
+        "Name": "Monstrous Beast",
+        "Effect": "+2 Intimidation"
+      },
+      "seductive": {
+        "Name": "Seductive Beast",
+        "Effect": "+2 Persuasion"
+      },
+      "dominant": {
+        "Name": "Dominant Beast",
+        "Effect": "Predator's Taint"
+      }
+    }
+  }
+}

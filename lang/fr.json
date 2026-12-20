@@ -1,0 +1,67 @@
+{
+  "MTA_BEAST": {
+    "Title": "Type de Bête",
+    "Settings": {
+      "VampireOnly": {
+        "Name": "Afficher uniquement pour les vampires",
+        "Hint": "Si activé, le panneau Type de Bête et ses modificateurs ne s'appliquent qu'aux personnages de type Vampire."
+      },
+      "HealCostBashing": {
+        "Name": "Coût en sang : Blessure contondante",
+        "Hint": "Nombre de points de sang (Vitae) nécessaires pour soigner une blessure contondante."
+      },
+      "HealCostLethal": {
+        "Name": "Coût en sang : Blessure létale",
+        "Hint": "Nombre de points de sang (Vitae) nécessaires pour soigner une blessure létale."
+      },
+      "HealCostAggravated": {
+        "Name": "Coût en sang : Blessure aggravée",
+        "Hint": "Nombre de points de sang (Vitae) nécessaires pour soigner une blessure aggravée."
+      }
+    },
+    "Heal": {
+      "ButtonTooltip": "Soigner des blessures (Vitae)",
+      "DialogTitle": "Soins vampiriques",
+      "CurrentVitae": "Points de sang (Vitae)",
+      "NoWounds": "Aucune blessure à soigner.",
+      "Wounds": {
+        "bashing": "Contondant",
+        "lethal": "Létal",
+        "aggravated": "Aggravé"
+      },
+      "WoundCount": "{count} blessure(s)",
+      "CostPerWound": "{cost} pt(s) / blessure",
+      "TotalCost": "Coût total",
+      "RemainingVitae": "Points de sang restants",
+      "BloodPointsUnit": "pt(s) de sang",
+      "InsufficientVitae": "Points de sang insuffisants.",
+      "Confirm": "Soigner",
+      "Cancel": "Annuler",
+      "ChatSummary": "{actor} soigne {details} pour {cost} point(s) de sang (Vitae : {before} → {after})."
+    },
+    "Status": {
+      "normal": "Aucun modificateur",
+      "monstrous": "+2 Intimidation",
+      "seductive": "+2 Persuasion",
+      "dominant": "Souillure du prédateur active"
+    },
+    "Types": {
+      "normal": {
+        "Name": "Bête normale",
+        "Effect": "Aucun changement"
+      },
+      "monstrous": {
+        "Name": "Bête monstrueuse",
+        "Effect": "+2 Intimidation"
+      },
+      "seductive": {
+        "Name": "Bête séductrice",
+        "Effect": "+2 Persuasion"
+      },
+      "dominant": {
+        "Name": "Bête dominante",
+        "Effect": "Souillure du prédateur"
+      }
+    }
+  }
+}

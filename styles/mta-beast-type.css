@@ -1,0 +1,391 @@
+.mta-sheet .mta-beast-panel {
+  background: var(--background-sheet-2);
+  border: var(--border-sheet-block);
+  margin: 0.4rem 0.2rem 0 0;
+  padding: 0 0.5rem 0.5rem;
+  color: var(--color-text-sheetBody);
+}
+
+.mta-sheet .mta-beast-panel .mta-beast-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 5px 2px;
+  font-weight: bold;
+  border-bottom: var(--border-header-attributes);
+  color: var(--color-text-main);
+}
+
+.mta-sheet .mta-beast-panel .mta-beast-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+}
+
+.mta-sheet .mta-beast-panel .mta-beast-title i {
+  color: var(--color-active);
+  font-size: 0.85rem;
+}
+
+.mta-sheet .mta-beast-panel .mta-beast-status {
+  font-size: 0.78rem;
+  font-weight: normal;
+  padding: 1px 0.45rem;
+  border: var(--border-input);
+  background: var(--background-input);
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+.mta-sheet .mta-beast-panel .mta-beast-status.neutral {
+  color: var(--color-text-dim);
+}
+
+.mta-sheet .mta-beast-panel .mta-beast-status.positive {
+  color: var(--color-input-buffed-positive);
+  border-color: var(--color-input-buffed-positive);
+}
+
+.mta-sheet .mta-beast-panel .mta-beast-status.dominant {
+  color: var(--color-active);
+  border-color: var(--color-active);
+}
+
+.mta-sheet .mta-beast-panel .mta-beast-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+}
+
+.mta-sheet .mta-beast-panel .mta-beast-option {
+  line-height: 1.25;
+  height: auto;
+  margin: 0;
+  font-family: inherit;
+  border-radius: 0;
+  background: var(--background-input);
+  border: var(--border-input);
+  color: var(--color-text-sheetBody);
+  padding: 0.4rem 0.45rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.mta-sheet .mta-beast-panel .mta-beast-option:hover:not(:disabled),
+.mta-sheet .mta-beast-panel .mta-beast-option:focus-visible:not(:disabled) {
+  border: var(--border-input-active);
+  box-shadow: inset 0 0 6px rgba(213, 152, 97, 0.35);
+  color: var(--color-text-main);
+  outline: none;
+}
+
+.mta-sheet .mta-beast-panel .mta-beast-option.is-active {
+  background: var(--background-input-active);
+  border: var(--border-input-active);
+  box-shadow: var(--box-shadow-input-active);
+  color: var(--color-text-main);
+}
+
+.mta-sheet .mta-beast-panel .mta-beast-option:disabled {
+  cursor: default;
+  opacity: 0.65;
+}
+
+.mta-sheet .mta-beast-panel .mta-beast-option.is-active:disabled {
+  opacity: 0.9;
+}
+
+.mta-sheet .mta-beast-panel .mta-beast-option-name {
+  font-weight: bold;
+  font-size: 0.85rem;
+}
+
+.mta-sheet .mta-beast-panel .mta-beast-option-effect {
+  font-size: 0.72rem;
+  opacity: 0.85;
+}
+
+.mta-sheet .mta-beast-panel .mta-beast-option.is-active.is-monstrous .mta-beast-option-effect,
+.mta-sheet .mta-beast-panel .mta-beast-option.is-active.is-seductive .mta-beast-option-effect {
+  color: var(--color-input-buffed-positive);
+  opacity: 1;
+}
+
+.mta-sheet .mta-beast-panel .mta-beast-option.is-active.is-dominant .mta-beast-option-effect {
+  color: var(--color-active);
+  opacity: 1;
+}
+
+/* Vampire Heal button next to Health calculator */
+.worldbuilding .charMacroButton.mta-vampire-heal-btn,
+.mta-sheet .statBox.big.health h4 .mta-vampire-heal-btn {
+  position: absolute;
+  left: 2.15rem;
+  height: 1.4rem;
+  width: 1.4rem;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #d8464e;
+  font-size: 0.95rem;
+  transition: color 0.15s ease, filter 0.15s ease;
+}
+
+.worldbuilding .charMacroButton.mta-vampire-heal-btn:hover,
+.worldbuilding .charMacroButton.mta-vampire-heal-btn:focus-visible,
+.mta-sheet .statBox.big.health h4 .mta-vampire-heal-btn:hover,
+.mta-sheet .statBox.big.health h4 .mta-vampire-heal-btn:focus-visible {
+  color: var(--color-active);
+  filter: drop-shadow(0 0 4px #d59861e6);
+  outline: none;
+}
+
+.worldbuilding .charMacroButton.mta-vampire-heal-btn.is-disabled,
+.mta-sheet .statBox.big.health h4 .mta-vampire-heal-btn.is-disabled {
+  opacity: 0.45;
+  cursor: default;
+  pointer-events: none;
+}
+
+/* Vampiric Healing DialogV2 */
+.mta-beast-heal-dialog .window-content {
+  background: var(--background-sheet-2);
+  color: var(--color-text-sheetBody);
+  border: var(--border-sheet-block);
+}
+
+.mta-beast-heal-dialog .mta-heal-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  min-width: 310px;
+}
+
+.mta-beast-heal-dialog .mta-heal-vitae-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.4rem 0.6rem;
+  background: var(--background-input);
+  border: var(--border-input);
+  border-bottom: var(--border-header-attributes);
+  color: var(--color-text-main);
+}
+
+.mta-beast-heal-dialog .mta-heal-vitae-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.mta-beast-heal-dialog .mta-heal-vitae-label i {
+  color: var(--color-input-buffed-negative);
+}
+
+.mta-beast-heal-dialog .mta-heal-vitae-value {
+  font-weight: bold;
+  font-size: 0.95rem;
+  color: var(--color-active);
+}
+
+.mta-beast-heal-dialog .mta-heal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.mta-beast-heal-dialog .mta-heal-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.4rem 0.55rem;
+  background: var(--background-input);
+  border: var(--border-input);
+}
+
+.mta-beast-heal-dialog .mta-heal-row.is-empty {
+  opacity: 0.5;
+}
+
+.mta-beast-heal-dialog .mta-heal-wound-info {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.mta-beast-heal-dialog .mta-heal-swatch {
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 1rem;
+  border: var(--border-boxes);
+  box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.7);
+}
+
+.mta-beast-heal-dialog .mta-heal-swatch.is-bashing {
+  background: var(--background-boxes-health-bashing);
+}
+
+.mta-beast-heal-dialog .mta-heal-swatch.is-lethal {
+  background: var(--background-boxes-health-lethal);
+}
+
+.mta-beast-heal-dialog .mta-heal-swatch.is-aggravated {
+  background: var(--background-boxes-health-aggravated);
+}
+
+.mta-beast-heal-dialog .mta-heal-labels {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.mta-beast-heal-dialog .mta-heal-name {
+  color: var(--color-text-main);
+  font-weight: bold;
+  font-size: 0.88rem;
+}
+
+.mta-beast-heal-dialog .mta-heal-meta {
+  font-size: 0.74rem;
+  color: var(--color-text-dim);
+}
+
+.mta-beast-heal-dialog .mta-heal-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  flex: 0 0 auto;
+}
+
+.mta-beast-heal-dialog .mta-heal-step-btn {
+  width: 1.55rem;
+  height: 1.55rem;
+  min-width: 1.55rem;
+  padding: 0;
+  margin: 0;
+  line-height: 1;
+  border-radius: 0;
+  background: var(--background-button);
+  border: var(--border-button);
+  color: var(--color-text-main);
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.mta-beast-heal-dialog .mta-heal-step-btn:hover:not(:disabled) {
+  border: var(--border-input-active);
+  box-shadow: var(--box-shadow-button-hover);
+}
+
+.mta-beast-heal-dialog .mta-heal-step-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.mta-beast-heal-dialog .mta-heal-stepper input[type="number"] {
+  width: 2.4rem;
+  height: 1.55rem;
+  padding: 0 0.2rem;
+  text-align: center;
+  border-radius: 0;
+  background: var(--background-sheet-0);
+  border: var(--border-input);
+  color: var(--color-text-main);
+}
+
+.mta-beast-heal-dialog .mta-heal-stepper input[type="number"]:focus {
+  border: var(--border-input-active);
+  outline: none;
+}
+
+.mta-beast-heal-dialog .mta-heal-empty {
+  padding: 0.75rem 0.5rem;
+  text-align: center;
+  color: var(--color-input-buffed-positive);
+  background: var(--background-input);
+  border: var(--border-input);
+  font-style: italic;
+}
+
+.mta-beast-heal-dialog .mta-heal-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.45rem 0.6rem;
+  background: var(--background-input);
+  border: var(--border-input);
+  border-top: var(--border-header-attributes);
+}
+
+.mta-beast-heal-dialog .mta-heal-summary-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.88rem;
+}
+
+.mta-beast-heal-dialog .mta-heal-total {
+  color: var(--color-active);
+}
+
+.mta-beast-heal-dialog .mta-heal-remaining {
+  color: var(--color-input-buffed-positive);
+}
+
+.mta-beast-heal-dialog .mta-heal-remaining.is-negative {
+  color: var(--color-input-buffed-negative);
+}
+
+.mta-beast-heal-dialog .mta-heal-warning {
+  margin-top: 0.2rem;
+  padding: 0.25rem 0.4rem;
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: var(--color-input-buffed-negative);
+  background: var(--color-accent-neg-faint);
+  border: 1px solid var(--color-input-buffed-negative);
+  text-align: center;
+}
+
+.mta-beast-heal-dialog .mta-heal-warning[hidden] {
+  display: none;
+}
+
+.mta-beast-heal-dialog .form-footer button {
+  background: var(--background-button);
+  border: var(--border-button);
+  border-radius: 0;
+  color: var(--color-text-main);
+  cursor: pointer;
+}
+
+.mta-beast-heal-dialog .form-footer button[data-action="heal"]:hover:not(:disabled),
+.mta-beast-heal-dialog .form-footer button[data-action="cancel"]:hover:not(:disabled) {
+  border: var(--border-input-active);
+  box-shadow: var(--box-shadow-button-hover);
+}
+
+.mta-beast-heal-dialog .form-footer button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.mta-vampire-heal-chat {
+  padding: 0.25rem 0.4rem;
+  border-left: 3px solid var(--color-input-buffed-negative);
+}
